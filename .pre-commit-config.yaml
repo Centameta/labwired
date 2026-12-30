@@ -1,0 +1,29 @@
+# Offline-friendly pre-commit configuration for LabWired.
+# Every hook is repo: local and calls a tool already present in the dev image,
+# so `pre-commit run --all-files` never downloads hook environments.
+#
+# Install both hook types with:
+#   pre-commit install --hook-type pre-commit --hook-type pre-push
+# or with the repo wrapper:
+#   ./scripts/install-hooks.sh
+repos:
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt --all -- --check
+        entry: cargo fmt --all -- --check
+        language: system
+        stages: [pre-commit, pre-push]
+        pass_filenames: false
+        always_run: true
+
+      # Host-target lint over the default workspace members (crates/cli,
+      # crates/core, crates/dap, crates/loader, crates/labwired-fuzz) — the same
+      # command the old scripts/pre-commit.sh hook and the pr-gate ran.
+      - id: cargo-clippy
+        name: cargo clippy --all-targets --locked -- -D warnings
+        entry: cargo clippy --all-targets --locked -- -D warnings
+        language: system
+        stages: [pre-commit, pre-push]
+        pass_filenames: false
+        always_run: true

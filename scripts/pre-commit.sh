@@ -5,7 +5,11 @@
 # This software is released under the MIT License.
 # See the LICENSE file in the project root for full license information.
 
-# Pre-commit hook to run fast local validations aligned with CI integrity gates.
+# Extended manual pre-commit gate: cargo fmt, clippy, host-scope cargo check
+# and the validation-status drift check. The installed git hook is pre-commit's
+# own (.pre-commit-config.yaml: cargo fmt + clippy); this script stays for the
+# extra checks pre-commit does not run and is exercised by
+# scripts/ci/test_host_clippy_scope.py.
 
 set -euo pipefail
 

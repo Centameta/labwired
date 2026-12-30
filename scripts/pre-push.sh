@@ -5,8 +5,10 @@
 # This software is released under the MIT License.
 # See the LICENSE file in the project root for full license information.
 
-# Pre-push hook: catch the failures that burned multi-hour CI loops
-# (clippy, RP2040 bare-metal+bootrom, C3 walk-deletion) before remote update.
+# Extended manual pre-push gate: targeted core test suites and optional full
+# workspace tests. The installed git pre-push hook is pre-commit's own
+# (.pre-commit-config.yaml: cargo fmt + clippy); run this script by hand when
+# you also want the test suites before pushing.
 #
 # Fast by default. Opt into the old heavy suite with:
 #   LABWIRED_PREPUSH_FULL=1 git push
