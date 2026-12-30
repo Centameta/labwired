@@ -209,8 +209,12 @@ a cold `cargo build -p labwired-core --timings` and uploads the report.
 
 ### Pre-push (local)
 
-`scripts/pre-push.sh`: fmt, clippy (core+cli), walk-deletion + RP2040 vector
-tests, LogicTap unit smokes. Full workspace: `LABWIRED_PREPUSH_FULL=1`.
+The installed `pre-push` hook comes from `.pre-commit-config.yaml`: `cargo fmt
+--all -- --check` and `cargo clippy --all-targets --locked -- -D warnings`.
+
+`scripts/pre-push.sh` is the extended manual gate: fmt, clippy (core+cli),
+walk-deletion + RP2040 vector tests, LogicTap unit smokes. Full workspace:
+`LABWIRED_PREPUSH_FULL=1`.
 
 ---
 

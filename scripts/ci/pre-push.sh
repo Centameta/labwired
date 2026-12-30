@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# What pr-gate will check, runnable before you push.
+# What pr-gate will check, runnable before you push (manual gate; the installed
+# git pre-push hook is pre-commit's own: cargo fmt + clippy from
+# .pre-commit-config.yaml).
 #
 # WHY THIS EXISTS
 #

@@ -26,17 +26,22 @@ First off, thank you for considering contributing to LabWired! It's people like 
 
 ## Local Pre-Hooks (Required)
 
-Install local hooks so CI failures (format/lint/test) are caught before push:
+Install the local pre-commit hooks so CI failures (format/lint) are caught before push:
 
 ```bash
-cd core
 ./scripts/install-hooks.sh
 ```
 
-Installed hooks:
+Installed hooks (from `.pre-commit-config.yaml`, run on commit and push):
 
-- `pre-commit`: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo check` (host workspace)
-- `pre-push`: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo test` (host workspace)
+- `cargo fmt --all -- --check`
+- `cargo clippy --all-targets --locked -- -D warnings`
+
+Extended manual gates that pre-commit does not run:
+
+- `scripts/pre-commit.sh`: host-scope `cargo check` and validation-status drift
+- `scripts/pre-push.sh`: targeted core test suites (`LABWIRED_PREPUSH_FULL=1` adds the workspace)
+- `scripts/ci/pre-push.sh`: what `pr-gate` checks
 
 ## Pull Request Process
 1. Create a branch from `main`.
