@@ -1,0 +1,47 @@
+{
+  "target_id": "zolertia-firefly",
+  "status": "pass",
+  "measurement_mode": "smoke",
+  "run_attempted": true,
+  "booted": true,
+  "boot_evidence": {
+    "result_path": "simulation-output/result.json",
+    "instructions": 400000,
+    "stop_reason": "max_steps"
+  },
+  "smoke_passed": true,
+  "crate": "firmware-zolertia-firefly-smoke",
+  "target_triple": "thumbv7m-none-eabi",
+  "script": "examples/renode-onboarding/zolertia-firefly-smoke.yaml",
+  "system": "configs/systems/onboarding/zolertia-firefly.yaml",
+  "descriptor_fingerprint": {
+    "sha256": "3aa09a02f81001c36d006d469d2b25ebd2b1504d8c0098ca3c9cc3d336a6361b",
+    "files": [
+      "configs/chips/cc2538sf53.yaml",
+      "configs/chips/onboarding/zolertia-firefly.yaml",
+      "configs/systems/onboarding/zolertia-firefly.yaml"
+    ]
+  },
+  "profile": "release",
+  "cli_source": "source-build",
+  "cli_artifact_sha256": null,
+  "started_at_utc": "2026-12-24T01:49:44Z",
+  "finished_at_utc": "2026-12-24T01:49:51Z",
+  "elapsed_seconds": 7,
+  "elapsed_ms": 6388,
+  "failure_stage": "",
+  "first_error_signature": "",
+  "failure_hint": "",
+  "threshold_seconds": 3600,
+  "threshold_met": true,
+  "stages_seconds": {
+    "build_cli": 0.302,
+    "build_firmware": 3.778,
+    "run_smoke": 2.161
+  },
+  "stages_ms": {
+    "build_cli": 302,
+    "build_firmware": 3778,
+    "run_smoke": 2161
+  }
+}

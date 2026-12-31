@@ -1,0 +1,47 @@
+{
+  "target_id": "simavr-atmega16",
+  "status": "pass",
+  "measurement_mode": "smoke",
+  "run_attempted": true,
+  "booted": true,
+  "boot_evidence": {
+    "result_path": "simulation-output/result.json",
+    "instructions": 100000,
+    "stop_reason": "max_steps"
+  },
+  "smoke_passed": true,
+  "crate": null,
+  "target_triple": null,
+  "script": "examples/renode-onboarding/simavr-atmega16-smoke.yaml",
+  "system": "configs/systems/onboarding/simavr-atmega16.yaml",
+  "descriptor_fingerprint": {
+    "sha256": "80e3edcf967e6164cb1838b034e04b7f5aab0b2c477fb6b47b1c757a86bf9db4",
+    "files": [
+      "configs/chips/onboarding/simavr-atmega16.yaml",
+      "configs/systems/onboarding/simavr-atmega16.yaml"
+    ]
+  },
+  "profile": "release",
+  "cli_source": "source-build",
+  "cli_artifact_sha256": null,
+  "started_at_utc": "2026-12-24T01:49:10Z",
+  "finished_at_utc": "2026-12-24T01:49:15Z",
+  "elapsed_seconds": 5,
+  "elapsed_ms": 4599,
+  "failure_stage": "",
+  "first_error_signature": "",
+  "failure_hint": "",
+  "threshold_seconds": 3600,
+  "threshold_met": true,
+  "stages_seconds": {
+    "build_cli": 1.217,
+    "build_firmware": null,
+    "run_smoke": 3.287
+  },
+  "stages_ms": {
+    "build_cli": 1217,
+    "build_firmware": null,
+    "run_smoke": 3287
+  },
+  "prebuilt_firmware": "tests/fixtures/avr/atmega16-io-smoke.elf"
+}
